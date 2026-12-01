@@ -15,6 +15,19 @@ This changelog is written for people installing the extension; it does not follo
 
 ## [Unreleased]
 
+## [0.18.0] - 2026-12-01
+
+Bundles **Tusk PHP language server 0.18.0** —
+[what's new in the server](https://github.com/Tusk-PHP/lsp/releases/tag/0.18.0).
+Thanks to [@stubbedev](https://github.com/stubbedev), who contributed to this server release.
+
+- **Syntax errors match PHP's own parser**, for the PHP versions your project runs on, and with PHP's wording.
+- **Faster on large projects**: checking a project is almost three times faster, `vendor/` sources no longer stay in memory, typing in a large file sends only the edit, and opening files no longer holds up completion and hover.
+- **Find references and rename** keep only what refers to the symbol and follow a method through its interfaces and overrides.
+- **More settings and Composer changes apply without a restart**, and PHPStan and Pint runs now time out.
+- **Fewer false warnings**, and Doctrine, Eloquent, Symfony and container code are read more accurately, including files that declare several namespaces.
+- **Signature help when calling a closure** held in a variable, and PHP 8.6 deprecations.
+
 ## [0.17.0] - 2026-11-27
 
 Bundles **Tusk PHP language server 0.17.0** —
