@@ -15,6 +15,21 @@ This changelog is written for people installing the extension; it does not follo
 
 ## [Unreleased]
 
+## [0.19.0] - 2026-12-09
+
+Bundles **Tusk PHP language server 0.19.0** —
+[what's new in the server](https://github.com/Tusk-PHP/lsp/releases/tag/0.19.0).
+Thanks to [@stubbedev](https://github.com/stubbedev), who contributed most of this server release.
+
+- **Compile errors as you type**: code PHP parses but refuses to compile is reported with PHP's own message, only on the PHP versions where it fails.
+- **PHP's own constants, classes and functions follow your project's PHP version and extensions**, with hover, completion and real signatures for about 2,900 constants and the built-in classes.
+- **Faster on large files**: hover, completion, go to definition, references and inlay hints no longer re-parse the file on each request.
+- **Types read like your code**: narrowing on comparisons and early returns, types shown as declared (`string|false`, `'asc'|'desc'`), and method chains split over lines typed and completed like any other.
+- **Rename** also changes the named arguments that pass a renamed parameter, and **files with several namespaces** resolve names through the block they are in.
+- **Laravel**: route names follow their group's prefix, resource routes are registered, and `withSum`/`withAvg` complete the related model's columns.
+- **Fewer false warnings**, and undefined and unused variable checks stay quiet where a function reaches its variables by name.
+- Removed the `tuskPhpLsp.containerAware` setting, which never had an effect.
+
 ## [0.18.0] - 2026-12-01
 
 Bundles **Tusk PHP language server 0.18.0** —

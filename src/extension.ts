@@ -513,7 +513,6 @@ async function startServer(context: ExtensionContext) {
     initializationOptions: {
       phpVersion: config.get("phpVersion", "8.5"),
       framework: config.get("framework", "auto"),
-      containerAware: config.get("containerAware", true),
       diagnosticsEnabled: config.get("diagnostics.enable", true),
       phpstanEnabled: config.get("diagnostics.phpstan.enable", true),
       phpstanPath: config.get("diagnostics.phpstan.path", ""),
