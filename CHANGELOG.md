@@ -15,6 +15,8 @@ This changelog is written for people installing the extension; it does not follo
 
 ## [Unreleased]
 
+- `tuskPhpLsp.framework` now accepts `wordpress`. WordPress sites, plugins and themes are detected on their own with the default `auto`; set it by hand only if detection misses yours.
+
 ## [0.19.0] - 2026-12-09
 
 Bundles **Tusk PHP language server 0.19.0** —
