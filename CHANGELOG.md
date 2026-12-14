@@ -15,7 +15,18 @@ This changelog is written for people installing the extension; it does not follo
 
 ## [Unreleased]
 
-- `tuskPhpLsp.framework` now accepts `wordpress`. WordPress sites, plugins and themes are detected on their own with the default `auto`; set it by hand only if detection misses yours.
+## [0.20.0] - 2026-12-14
+
+Bundles **Tusk PHP language server 0.20.0** —
+[what's new in the server](https://github.com/Tusk-PHP/lsp/releases/tag/0.20.0).
+Thanks to [@stubbedev](https://github.com/stubbedev), who contributed most of this release's Laravel support, and to [@ChinesePrince07](https://github.com/ChinesePrince07) and [@chenxiaokeng666-prog](https://github.com/chenxiaokeng666-prog) for their first contributions.
+
+- **WordPress**: sites, plugins and themes are detected on their own, `global $wpdb` and core's other globals are typed, and WP-CLI's API is known without installing it. `tuskPhpLsp.framework` now accepts `wordpress`; set it by hand only if detection misses yours.
+- **Laravel validation rules, Gate abilities, middleware names and `env()` keys** complete, show on hover and go to their definition, and new on-save checks report misspelt rules, abilities and middleware.
+- **Eloquent**: attribute casts type their attribute, to-many relations type their items as the related model, and a model's own collection class types its collections.
+- **Symfony**: services follow the environment `APP_ENV` selects, and the services your bundles register (`form.factory`, `router`, …) are known.
+- **Magento**: `di.xml` preferences answer an interface's missing methods, and find references lists where `di.xml` names a class.
+- **Fewer false warnings** in templates, in files with several namespaces and after `method_exists()` checks, and projects opened through a symbolic link are indexed.
 
 ## [0.19.0] - 2026-12-09
 
