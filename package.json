@@ -2,7 +2,7 @@
   "name": "tusk-php",
   "displayName": "Tusk PHP",
   "description": "High-performance PHP 8.5+ language server with Laravel & Symfony container-aware intelligence",
-  "version": "0.20.0",
+  "version": "0.21.0",
   "publisher": "open-southeners",
   "license": "MIT",
   "icon": "icon.png",
@@ -46,7 +46,7 @@
         "tuskPhpLsp.framework": {
           "type": "string",
           "default": "auto",
-          "enum": ["auto", "laravel", "symfony", "magento", "wordpress", "none"],
+          "enum": ["auto", "laravel", "symfony", "magento", "wordpress", "drupal", "none"],
           "description": "Framework to use for container-aware intelligence"
         },
         "tuskPhpLsp.diagnostics.enable": {

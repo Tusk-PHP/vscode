@@ -15,6 +15,17 @@ This changelog is written for people installing the extension; it does not follo
 
 ## [Unreleased]
 
+## [0.21.0] - 2026-12-17
+
+Bundles **Tusk PHP language server 0.21.0** —
+[what's new in the server](https://github.com/Tusk-PHP/lsp/releases/tag/0.21.0).
+
+- **Symfony**: container parameters and `.env` keys, Twig template names, form type options and Messenger handlers complete and go to their definition. Routes and translations from bundles in `vendor/`, services in `services_<env>.yaml`, and the repositories and factories Sylius generates are known, and a new on-save check reports a dispatched message no handler takes.
+- **WordPress**: a template's variables are typed from the `wc_get_template()`, `load_template()` and `get_template_part()` calls that render it.
+- **Magento**: `$block` in a template is typed as the block class the layout XML renders it with.
+- **Drupal**: sites, and modules, themes and profiles opened on their own, are detected. `tuskPhpLsp.framework` now accepts `drupal`; set it by hand only if detection misses yours.
+- Completion is faster on long lines with non-ASCII text.
+
 ## [0.20.0] - 2026-12-14
 
 Bundles **Tusk PHP language server 0.20.0** —
