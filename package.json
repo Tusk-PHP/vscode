@@ -1,7 +1,7 @@
 {
   "name": "tusk-php",
   "displayName": "Tusk PHP",
-  "description": "High-performance PHP 8.5+ language server with Laravel & Symfony container-aware intelligence",
+  "description": "Fast PHP language server with Laravel, Symfony, WordPress and Magento 2 awareness: completion, hover, refactoring and diagnostics",
   "version": "0.21.0",
   "publisher": "open-southeners",
   "license": "MIT",
@@ -18,7 +18,7 @@
     "vscode": "^1.88.0"
   },
   "categories": ["Programming Languages", "Linters"],
-  "keywords": ["php", "lsp", "laravel", "symfony", "magento", "wordpress", "intellisense"],
+  "keywords": ["php", "lsp", "language server", "laravel", "symfony", "wordpress", "magento", "drupal", "blade", "livewire", "phpstan", "pint", "intellisense", "autocomplete", "refactor"],
   "activationEvents": ["onLanguage:php", "onLanguage:blade", "workspaceContains:**/composer.json"],
   "main": "./out/extension.js",
   "browser": "./out/web.js",
