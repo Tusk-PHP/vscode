@@ -18,7 +18,7 @@
     "vscode": "^1.88.0"
   },
   "categories": ["Programming Languages", "Linters"],
-  "keywords": ["php", "lsp", "language server", "laravel", "symfony", "wordpress", "magento", "drupal", "blade", "livewire", "phpstan", "pint", "intellisense", "autocomplete", "refactor"],
+  "keywords": ["php", "lsp", "language server", "laravel", "symfony", "wordpress", "magento", "drupal", "shopware", "blade", "livewire", "phpstan", "pint", "intellisense", "autocomplete", "refactor"],
   "activationEvents": ["onLanguage:php", "onLanguage:blade", "workspaceContains:**/composer.json"],
   "main": "./out/extension.js",
   "browser": "./out/web.js",
@@ -46,7 +46,7 @@
         "tuskPhpLsp.framework": {
           "type": "string",
           "default": "auto",
-          "enum": ["auto", "laravel", "symfony", "magento", "wordpress", "drupal", "none"],
+          "enum": ["auto", "laravel", "symfony", "shopware", "magento", "wordpress", "drupal", "none"],
           "description": "Framework to use for container-aware intelligence"
         },
         "tuskPhpLsp.diagnostics.enable": {
