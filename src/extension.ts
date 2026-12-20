@@ -255,9 +255,15 @@ async function maybeOfferDrupalAssociations(context: ExtensionContext): Promise<
     const files = workspace.getConfiguration("files");
     const missing = missingAssociations(files.get<Record<string, string>>("associations", {}));
     if (Object.keys(missing).length === 0) return;
-    const list = Object.keys(missing).join(" and ");
+    const list = Object.keys(missing).map((glob) => glob.slice(1)).join(" and ");
+    // Modal, because VS Code tucks an extension's notification away after 10 seconds
+    // and this question is asked only once per workspace. Closing it asks again next time.
     const action = await window.showInformationMessage(
-      `Tusk PHP: this is a Drupal project. Open ${list} files as PHP in this workspace?`,
+      `Open ${list} files as PHP in this Drupal workspace?`,
+      {
+        modal: true,
+        detail: `Drupal keeps PHP in ${list} files. Tusk PHP can add them to this workspace's files.associations so they open as PHP. Other projects aren't affected.`,
+      },
       "Open as PHP",
       "Not in this workspace"
     );

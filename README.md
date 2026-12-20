@@ -42,7 +42,7 @@ Also on [Open VSX](https://open-vsx.org/extension/open-southeners/tusk-php) for 
 Drupal keeps PHP in `.module`, `.install`, `.profile`, `.engine`, `.theme` and `.inc` files.
 
 - `.module`, `.install`, `.profile` and `.engine` open as PHP everywhere.
-- `.theme` and `.inc` mean other things in other projects, so in a Drupal workspace the extension asks once whether to open them as PHP. **Open as PHP** adds them to the workspace's `files.associations` (`.vscode/settings.json`); remove those two entries to undo it. **Not in this workspace** stops the question for this workspace.
+- `.theme` and `.inc` mean other things in other projects, so in a Drupal workspace the extension asks once, in a dialog, whether to open them as PHP. **Open as PHP** adds them to the workspace's `files.associations` (`.vscode/settings.json`); remove those two entries to undo it. **Not in this workspace** stops the question for this workspace; closing the dialog asks again the next time the workspace opens.
 
 ## Commands
 
