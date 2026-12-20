@@ -15,6 +15,12 @@ This changelog is written for people installing the extension; it does not follo
 
 ## [Unreleased]
 
+## [0.22.2] - 2026-12-20
+
+Still bundles **Tusk PHP language server 0.22.0**.
+
+- The question about opening Drupal's `.theme` and `.inc` files as PHP is now a dialog, so it no longer disappears before you can answer it. Cancel asks again the next time the workspace opens.
+
 ## [0.22.1] - 2026-12-20
 
 Still bundles **Tusk PHP language server 0.22.0**.
