@@ -2,7 +2,7 @@
   "name": "tusk-php",
   "displayName": "Tusk PHP",
   "description": "Fast PHP language server with Laravel, Symfony, WordPress and Magento 2 awareness: completion, hover, refactoring and diagnostics",
-  "version": "0.22.0",
+  "version": "0.22.1",
   "publisher": "open-southeners",
   "license": "MIT",
   "icon": "icon.png",

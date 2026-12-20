@@ -15,6 +15,12 @@ This changelog is written for people installing the extension; it does not follo
 
 ## [Unreleased]
 
+## [0.22.1] - 2026-12-20
+
+Still bundles **Tusk PHP language server 0.22.0**.
+
+- **Drupal files open as PHP**: `.module`, `.install`, `.profile` and `.engine` files are PHP, and in a Drupal workspace the extension offers to open `.theme` and `.inc` files as PHP too, through the workspace's `files.associations`. Tusk then analyses them like any other PHP file.
+
 ## [0.22.0] - 2026-12-20
 
 Bundles **Tusk PHP language server 0.22.0** —
