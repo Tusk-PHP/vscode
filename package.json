@@ -19,11 +19,17 @@
   },
   "categories": ["Programming Languages", "Linters"],
   "keywords": ["php", "lsp", "language server", "laravel", "symfony", "wordpress", "magento", "drupal", "shopware", "blade", "livewire", "phpstan", "pint", "intellisense", "autocomplete", "refactor"],
-  "activationEvents": ["onLanguage:php", "onLanguage:blade", "workspaceContains:**/composer.json"],
+  "activationEvents": ["onLanguage:php", "onLanguage:blade", "workspaceContains:**/composer.json", "workspaceContains:*.info.yml"],
   "main": "./out/extension.js",
   "browser": "./out/web.js",
   "extensionKind": ["workspace"],
   "contributes": {
+    "languages": [
+      {
+        "id": "php",
+        "extensions": [".module", ".install", ".profile", ".engine"]
+      }
+    ],
     "configuration": {
       "title": "Tusk PHP LSP",
       "properties": {
@@ -171,6 +177,7 @@
   },
   "scripts": {
     "compile": "tsc -p ./ --noEmit",
+    "test": "bun test src",
     "bundle": "esbuild src/extension.ts --bundle --outfile=out/extension.js --external:vscode --format=cjs --platform=node",
     "watch": "bun run bundle -- --watch",
     "package": "bun run bundle -- --minify && bun run bundle:web -- --minify && bun x @vscode/vsce package --no-dependencies",

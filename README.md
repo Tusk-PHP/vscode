@@ -35,7 +35,14 @@ Also on [Open VSX](https://open-vsx.org/extension/open-southeners/tusk-php) for 
 - **Symfony**: services and autowiring, container parameters and `.env` keys, routes, translations, Twig templates, form options and Messenger handlers.
 - **Magento 2**: generated factories and proxies, `ObjectManager::get()` and `di.xml` preferences and plugins.
 - **WordPress**: sites, plugins and themes detected on their own; core globals and template variables typed.
-- **Drupal**: sites, modules, themes and profiles detected; deeper support is on the way.
+- **Drupal**: sites, modules, themes and profiles detected; deeper support is on the way. See [Drupal files](#drupal-files).
+
+## Drupal files
+
+Drupal keeps PHP in `.module`, `.install`, `.profile`, `.engine`, `.theme` and `.inc` files.
+
+- `.module`, `.install`, `.profile` and `.engine` open as PHP everywhere.
+- `.theme` and `.inc` mean other things in other projects, so in a Drupal workspace the extension asks once whether to open them as PHP. **Open as PHP** adds them to the workspace's `files.associations` (`.vscode/settings.json`); remove those two entries to undo it. **Not in this workspace** stops the question for this workspace.
 
 ## Commands
 

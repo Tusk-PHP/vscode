@@ -4,5 +4,5 @@
     "sourceMap": true, "rootDir": "src", "strict": true, "esModuleInterop": true
   },
   "include": ["src/**/*"],
-  "exclude": ["src/web.ts"]
+  "exclude": ["src/web.ts", "src/**/*.test.ts"]
 }

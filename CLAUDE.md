@@ -27,6 +27,8 @@ the separate server repo: **[`Tusk-PHP/lsp`](https://github.com/Tusk-PHP/lsp)**.
   - `downloadFile` — streaming download with redirect handling and SHA-256 hashing.
   - The `middleware.executeCommand` block — client-side handling of `copyNamespace` and
     `moveToNamespace`.
+- `src/drupal.ts` — Drupal project detection (mirrors the server's) and the `.theme` /
+  `.inc` association offer's helpers. No `vscode` import, so it's unit-tested.
 - `package.json` — `contributes.configuration` (all `tuskPhpLsp.*` settings) and
   `contributes.commands`.
 - `tusk-lsp.json` — pins the server `version` and per-platform `sha256` sums the client
@@ -50,8 +52,9 @@ bun run bundle      # esbuild → out/extension.js (needed to run the extension)
   (`--noEmit`) — it emits nothing; `out/extension.js` comes from `bun run bundle` (or
   `bun run package`, which bundles with `--minify`). Don't expect `compile` to produce a
   runnable build.
-- TypeScript is `strict`. There are no unit tests; `bun run compile` is the correctness
-  gate. Always run it after editing `src/extension.ts`.
+- TypeScript is `strict`. `bun run compile` is the correctness gate; always run it after
+  editing `src/`. `bun run test` runs the unit tests (`src/*.test.ts`, `bun:test`), which
+  cover code that doesn't import `vscode`, such as `src/drupal.ts`.
 - To smoke-test packaging: `bun run package` (bundles, then produces a `.vsix` without
   bundled binaries).
 - Real behavior is verified by launching the Extension Development Host (F5) — see

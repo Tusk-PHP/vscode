@@ -3,8 +3,9 @@ import * as fs from "fs";
 import * as https from "https";
 import * as crypto from "crypto";
 import { execFile } from "child_process";
-import { workspace, ExtensionContext, commands, extensions, tests, window, OutputChannel, env, WorkspaceEdit as VSWorkspaceEdit, Uri, Range as VSRange, Position as VSPosition, CancellationToken, DeclarationCoverage, FileCoverage, FileCoverageDetail, StatementCoverage, TestController, TestCoverageCount, TestRunProfile, TestRunProfileKind, TestRunRequest } from "vscode";
+import { workspace, ConfigurationTarget, ExtensionContext, commands, extensions, tests, window, OutputChannel, env, WorkspaceEdit as VSWorkspaceEdit, Uri, Range as VSRange, Position as VSPosition, CancellationToken, DeclarationCoverage, FileCoverage, FileCoverageDetail, StatementCoverage, TestController, TestCoverageCount, TestRunProfile, TestRunProfileKind, TestRunRequest } from "vscode";
 import { LanguageClient, LanguageClientOptions, ServerOptions, State, TransportKind } from "vscode-languageclient/node";
+import { isDrupalProject, missingAssociations } from "./drupal";
 
 let client: LanguageClient | undefined;
 let clientStart: Promise<void> | undefined;
@@ -26,6 +27,7 @@ export function activate(context: ExtensionContext) {
   const config = workspace.getConfiguration("tuskPhpLsp");
   if (!config.get<boolean>("enable", true)) return;
   void maybeShowReleaseNotes(context);
+  void maybeOfferDrupalAssociations(context);
   void runTransition(async () => {
     await startServer(context);
   });
@@ -230,6 +232,46 @@ async function maybeShowReleaseNotes(context: ExtensionContext): Promise<void> {
     }
   } catch (err) {
     outputChannel.appendLine(`Release-notes check failed: ${formatError(err)}`);
+  }
+}
+
+/** workspaceState key set when the user declines mapping Drupal's .theme and .inc files to PHP. */
+const DRUPAL_DECLINED_KEY = "tuskPhpLsp.drupalAssociationsDeclined";
+
+/**
+ * In a Drupal workspace, offer to open .theme and .inc files as PHP. package.json maps
+ * Drupal's unambiguous extensions everywhere; these two mean other things in other
+ * projects, so they go in this workspace's files.associations, and only if the user agrees.
+ */
+async function maybeOfferDrupalAssociations(context: ExtensionContext): Promise<void> {
+  try {
+    if (context.workspaceState.get<boolean>(DRUPAL_DECLINED_KEY)) return;
+    const framework = workspace.getConfiguration("tuskPhpLsp").get<string>("framework", "auto");
+    if (framework !== "auto" && framework !== "drupal") return;
+    const folders = (workspace.workspaceFolders ?? []).filter((f) => f.uri.scheme === "file");
+    if (folders.length === 0) return;
+    if (framework !== "drupal" && !folders.some((f) => isDrupalProject(f.uri.fsPath))) return;
+
+    const files = workspace.getConfiguration("files");
+    const missing = missingAssociations(files.get<Record<string, string>>("associations", {}));
+    if (Object.keys(missing).length === 0) return;
+    const list = Object.keys(missing).join(" and ");
+    const action = await window.showInformationMessage(
+      `Tusk PHP: this is a Drupal project. Open ${list} files as PHP in this workspace?`,
+      "Open as PHP",
+      "Not in this workspace"
+    );
+    if (action === "Not in this workspace") {
+      await context.workspaceState.update(DRUPAL_DECLINED_KEY, true);
+      return;
+    }
+    if (action !== "Open as PHP") return;
+    // Merge into the workspace's own value only, so user-level entries don't get copied into it.
+    const current = files.inspect<Record<string, string>>("associations")?.workspaceValue ?? {};
+    await files.update("associations", { ...current, ...missing }, ConfigurationTarget.Workspace);
+    outputChannel.appendLine(`Drupal: added ${list} to this workspace's files.associations as PHP`);
+  } catch (err) {
+    outputChannel.appendLine(`Drupal file associations: ${formatError(err)}`);
   }
 }
 

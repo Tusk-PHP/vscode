@@ -19,6 +19,8 @@ jobs:
         run: bun install
       - name: Compile
         run: bun run compile
+      - name: Test
+        run: bun run test
       # Packages the .vsix without bundled binaries — a build smoke test only.
       # The real, binary-bundled .vsix is produced by release.yml.
       - name: Package (.vsix smoke test)
