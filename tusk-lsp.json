@@ -1,14 +1,14 @@
 {
   "_comment": "Pins the Tusk PHP LSP binary version this VS Code extension bundles and is tested against. The release workflow downloads tusk-php-<os>-<arch> from https://github.com/Tusk-PHP/lsp/releases/tag/<version> (LSP tags have no leading 'v') into bin/<os>-<arch>/tusk-php and verifies each against the sha256 sums below. Fill the TODO sums from that release's checksums. Bump deliberately after compatibility testing.",
   "lsp": {
-    "version": "0.21.0",
+    "version": "0.22.0",
     "sha256": {
-      "darwin-amd64": "sha256:1524e455af0d7adfcc0f60dd89d6a7e7b7b8a1a40946c02a89245e79a15d38ec",
-      "darwin-arm64": "sha256:627dd494badc683984fc43e6577032ff03d22642bfa4c362311b4b00c02f95ef",
-      "linux-amd64": "sha256:f68fe21a96dc8bd0d9aa8e7d1fdfb98b9dccb2d5533cdfe79f5276d6bf1e587f",
-      "linux-arm64": "sha256:8e01cc3307f4734a664f944812efd600e02c4e9a388ec7b3f9fb1b80a68faa2b",
-      "windows-amd64": "sha256:7f169b26c22947d2a339240c31d2d09ab787c163d37e78522f729373d93f5081",
-      "wasip1-wasm": "sha256:2187db516ecfe3941a2a82db3013b9800401a0e06f6960f6a93a42aa274c9f76"
+      "darwin-amd64": "sha256:12d8a74bd43610ecafb2378461ed72901f62242a496c7e2d74b7d930f3bdfce5",
+      "darwin-arm64": "sha256:7b47ff02f0c7ea309590da41070ba8e148a89e2c7d3f231d406be83e2ef758f0",
+      "linux-amd64": "sha256:8cdd3c944050476b22476f42f32e08263988262613a38dd307c93a216ef5a5e0",
+      "linux-arm64": "sha256:b679f217f4d07d74e3fd149e0bf5cb234e4e531256e2ab58e9e98dbbe9f746b2",
+      "windows-amd64": "sha256:661f59158d85731aea8ed6eae5c65e7fcb096c2e74f66818f8009ba0af4ec9f3",
+      "wasip1-wasm": "sha256:8d84317bcb64b29906729d12928a882543b1e399c2d5d1c4bdc572671db4a22a"
     }
   }
 }

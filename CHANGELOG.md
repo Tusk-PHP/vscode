@@ -15,6 +15,18 @@ This changelog is written for people installing the extension; it does not follo
 
 ## [Unreleased]
 
+## [0.22.0] - 2026-12-20
+
+Bundles **Tusk PHP language server 0.22.0** —
+[what's new in the server](https://github.com/Tusk-PHP/lsp/releases/tag/0.22.0).
+
+- **Filament**: `$record`, `$get`, `$set` and the other values Filament injects into closures are typed, and `$get()` / `$set()` field paths complete and go to the field.
+- **Shopware 6**: shops and plugins are detected and get every Symfony feature; `tuskPhpLsp.framework` now accepts `shopware`.
+- **Symfony**: services from `services.xml`, parameters from `config/packages` and bundles, and Twig templates from `twig.paths` folders complete and go to their definition.
+- **Drupal**: `.module`, `.install`, `.theme` and other Drupal PHP files are indexed, so their functions resolve.
+- **Faster and leaner**: large projects index on several cores, reopening a project reuses a cached index of its Composer dependencies, memory use drops by about a quarter, and find references, rename and go to implementation are much faster.
+- Open files refresh their diagnostics when a signature, type or parent class changes in another file.
+
 ## [0.21.0] - 2026-12-17
 
 Bundles **Tusk PHP language server 0.21.0** —
