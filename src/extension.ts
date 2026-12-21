@@ -556,8 +556,10 @@ async function startServer(context: ExtensionContext) {
       // in the workspace would route to our server.
       { scheme: "file", language: "json", pattern: "**/composer.json" },
       // Symfony's container configuration, for its %parameter% and %env()%
-      // references. The server answers only in a Symfony project.
+      // references, and Drupal's services files, for their @service
+      // references. The server answers only in a Symfony or Drupal project.
       { scheme: "file", language: "yaml", pattern: "**/config/**/*.{yaml,yml}" },
+      { scheme: "file", language: "yaml", pattern: "**/*.services.yml" },
     ],
     synchronize: { fileEvents: [workspace.createFileSystemWatcher("**/*.php"), workspace.createFileSystemWatcher("**/composer.json")] },
     outputChannel,
