@@ -15,6 +15,8 @@ This changelog is written for people installing the extension; it does not follo
 
 ## [Unreleased]
 
+- **Symfony YAML config**: YAML files under `config/` are sent to the language server, so `%parameter%` and `%env(…)%` references in a Symfony project's container configuration complete and go to their definition (with a language server that supports it).
+
 ## [0.22.2] - 2026-12-20
 
 Still bundles **Tusk PHP language server 0.22.0**.

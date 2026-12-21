@@ -555,6 +555,9 @@ async function startServer(context: ExtensionContext) {
       // The pattern restriction is critical: without it every JSON file
       // in the workspace would route to our server.
       { scheme: "file", language: "json", pattern: "**/composer.json" },
+      // Symfony's container configuration, for its %parameter% and %env()%
+      // references. The server answers only in a Symfony project.
+      { scheme: "file", language: "yaml", pattern: "**/config/**/*.{yaml,yml}" },
     ],
     synchronize: { fileEvents: [workspace.createFileSystemWatcher("**/*.php"), workspace.createFileSystemWatcher("**/composer.json")] },
     outputChannel,
