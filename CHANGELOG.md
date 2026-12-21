@@ -15,7 +15,16 @@ This changelog is written for people installing the extension; it does not follo
 
 ## [Unreleased]
 
-- **Symfony YAML config**: YAML files under `config/` are sent to the language server, so `%parameter%` and `%env(…)%` references in a Symfony project's container configuration complete and go to their definition (with a language server that supports it).
+## [0.23.0] - 2026-12-21
+
+Bundles **Tusk PHP language server 0.23.0** —
+[what's new in the server](https://github.com/Tusk-PHP/lsp/releases/tag/0.23.0).
+
+- **Drupal**: services from every module's `*.services.yml` are typed in `\Drupal::service()` and `$container->get()`, and hooks link to their `hook_<name>()` documentation and implementations.
+- **Shopware 6**: DAL repositories are typed by their entity, and plugin config keys in `SystemConfigService` complete and go to their `config.xml` field.
+- **Livewire**: in a component's view, `$this` is the component, with its public and computed properties typed.
+- **Symfony and Drupal YAML**: YAML files under `config/` and Drupal's `*.services.yml` files are sent to the language server, so `%parameter%`, `%env(…)%` and `@service` references complete and go to their definition.
+- Call hierarchy, linked editing of local variables, Format Document with Laravel Pint, and indexing progress in the status bar.
 
 ## [0.22.2] - 2026-12-20
 
