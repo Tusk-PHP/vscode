@@ -153,7 +153,9 @@ Releases are tag-driven and handled by `.github/workflows/release.yml`:
    release aborts (verification is fail-closed).
 2. Tag and push. The workflow downloads and verifies the pinned binaries into
    `bin/<os>-<arch>/`, packages the `.vsix`, and publishes to the VS Marketplace and
-   Open VSX (requires `VSCE_PAT` / `OVSX_PAT` secrets).
+   Open VSX with trusted publishing (OIDC): each marketplace's trusted-publisher entry for
+   the `open-southeners` publisher names this repository and `release.yml`, so no token is
+   stored. Renaming the workflow file breaks publishing until both entries are updated.
 
 ## CI
 

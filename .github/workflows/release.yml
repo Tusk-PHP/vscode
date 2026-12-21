@@ -8,18 +8,20 @@ on:
 
 permissions:
   contents: write
+  # Trusted publishing: both marketplaces trade the run's OIDC token for a
+  # short-lived publishing token, so no PAT is stored in the repository.
+  id-token: write
 
 jobs:
   release:
     runs-on: ubuntu-latest
-    # Set on the job because a step's `if` can't see that step's own env, which
-    # would skip the publish steps without any error.
-    env:
-      VSCE_PAT: ${{ secrets.VSCE_PAT }}
-      OVSX_PAT: ${{ secrets.OVSX_PAT }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+      # vsce 4, which trusted publishing needs, runs on Node 22 or later.
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
 
       - name: Install dependencies
         run: bun install
@@ -68,14 +70,15 @@ jobs:
       - name: Package (.vsix)
         run: bun run package
 
-      # Both publish the .vsix built above, so what ships has the verified binaries.
+      # Both publish the .vsix built above, so what ships has the verified
+      # binaries. They authenticate with trusted publishing (OIDC): the
+      # publisher's trusted-publisher entry on each marketplace names this
+      # repository and release.yml, and neither falls back to a token.
       - name: Publish to VS Marketplace
-        if: ${{ env.VSCE_PAT != '' }}
-        run: bun x @vscode/vsce publish --packagePath ./*.vsix --pat "$VSCE_PAT"
+        run: bun x @vscode/vsce@4.1.1 publish --packagePath ./*.vsix --oidc
 
       - name: Publish to Open VSX
-        if: ${{ env.OVSX_PAT != '' }}
-        run: bun x ovsx publish ./*.vsix --pat "$OVSX_PAT"
+        run: bun x ovsx@1.5.0 publish ./*.vsix --trusted-publishing
 
       - name: Attach .vsix to GitHub release
         uses: softprops/action-gh-release@b8fc24e13ab96efed5a0dd7ec0e96411a26065e3 # v3.1.0
