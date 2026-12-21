@@ -156,6 +156,7 @@ export async function activate(context: ExtensionContext): Promise<void> {
     documentSelector: [
       { language: "php", scheme: folder.uri.scheme },
       { language: "blade", scheme: folder.uri.scheme },
+      { language: "yaml", scheme: folder.uri.scheme, pattern: "**/config/**/*.{yaml,yml}" },
     ],
     synchronize: { fileEvents: [workspace.createFileSystemWatcher("**/*.php"), workspace.createFileSystemWatcher("**/composer.{json,lock}")] },
     outputChannel: output,
