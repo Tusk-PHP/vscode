@@ -7,6 +7,7 @@ import { workspace, ConfigurationTarget, ExtensionContext, commands, extensions,
 import { LanguageClient, LanguageClientOptions, ServerOptions, State, TransportKind } from "vscode-languageclient/node";
 import { resolveCodeLensWith } from "./codeLens";
 import { isDrupalProject, missingAssociations } from "./drupal";
+import { formatOnlyPhp, leaveTwigRename, twigFilters } from "./twig";
 
 let client: LanguageClient | undefined;
 let clientStart: Promise<void> | undefined;
@@ -561,6 +562,8 @@ async function startServer(context: ExtensionContext) {
       // references. The server answers only in a Symfony or Drupal project.
       { scheme: "file", language: "yaml", pattern: "**/config/**/*.{yaml,yml}" },
       { scheme: "file", language: "yaml", pattern: "**/*.services.yml" },
+      // Twig templates, for the variables Symfony passes them.
+      ...twigFilters("file", await getBinaryVersion(serverPath)),
     ],
     synchronize: { fileEvents: [workspace.createFileSystemWatcher("**/*.php"), workspace.createFileSystemWatcher("**/composer.json")] },
     outputChannel,
@@ -592,6 +595,9 @@ async function startServer(context: ExtensionContext) {
     },
     middleware: {
       resolveCodeLens: resolveCodeLensWith(() => nextClient.protocol2CodeConverter),
+      prepareRename: leaveTwigRename,
+      // The client's own next ignores the token its type asks for.
+      handleRegisterCapability: async (params, next) => { await next(formatOnlyPhp(params), undefined!); },
       executeCommand: async (command, args, next) => {
         if (command === "tuskPhpLsp.copyNamespace") {
           const uri = (args.length > 0 && typeof args[0] === "string") ? args[0] : window.activeTextEditor?.document.uri.toString();

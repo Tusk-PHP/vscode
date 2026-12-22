@@ -5,6 +5,7 @@ import { BaseLanguageClient, CloseAction, ErrorAction, InitializeParams, Languag
 import { Wasm, ProcessOptions } from "@vscode/wasm-wasi/v1";
 import { createStdioOptions, startServer } from "@vscode/wasm-wasi-lsp";
 import { resolveCodeLensWith } from "./codeLens";
+import { leaveTwigRename, twigFilters } from "./twig";
 
 // The server sees the workspace here, which is where the workspaceFolder mount puts it.
 const serverRoot = "file:///workspace";
@@ -88,6 +89,16 @@ function withMemoryLimit(bits: Uint8Array, maxPages: number): Uint8Array {
   throw new Error("couldn't set the server's memory limit");
 }
 
+// The version of the bundled server, which the release takes from tusk-lsp.json.
+async function pinnedServerVersion(context: ExtensionContext): Promise<string | undefined> {
+  try {
+    const json = await workspace.fs.readFile(Uri.joinPath(context.extensionUri, "tusk-lsp.json"));
+    return (JSON.parse(new TextDecoder().decode(json)) as { lsp?: { version?: string } }).lsp?.version;
+  } catch {
+    return undefined;
+  }
+}
+
 // Offers to install the engine, which needs a reload to take effect.
 async function offerWasiEngine(): Promise<void> {
   const install = "Install";
@@ -159,6 +170,7 @@ export async function activate(context: ExtensionContext): Promise<void> {
       { language: "blade", scheme: folder.uri.scheme },
       { language: "yaml", scheme: folder.uri.scheme, pattern: "**/config/**/*.{yaml,yml}" },
       { language: "yaml", scheme: folder.uri.scheme, pattern: "**/*.services.yml" },
+      ...twigFilters(folder.uri.scheme, await pinnedServerVersion(context)),
     ],
     synchronize: { fileEvents: [workspace.createFileSystemWatcher("**/*.php"), workspace.createFileSystemWatcher("**/composer.{json,lock}")] },
     outputChannel: output,
@@ -176,7 +188,10 @@ export async function activate(context: ExtensionContext): Promise<void> {
       autoImport: { aliasStyle: userSetting<string>(config, "autoImport.aliasStyle") },
       codeLens: { enabled: userSetting<boolean>(config, "codeLens.enabled") },
     },
-    middleware: { resolveCodeLens: resolveCodeLensWith(() => languageClient.protocol2CodeConverter) },
+    middleware: {
+      resolveCodeLens: resolveCodeLensWith(() => languageClient.protocol2CodeConverter),
+      prepareRename: leaveTwigRename,
+    },
     // Never restart on its own: a crash loop would pile up memory and logs.
     errorHandler: {
       error: () => ({ action: ErrorAction.Shutdown }),
