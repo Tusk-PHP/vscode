@@ -33,8 +33,9 @@ the separate server repo: **[`Tusk-PHP/lsp`](https://github.com/Tusk-PHP/lsp)**.
   `src/web.ts`. No runtime `vscode` import, so it's unit-tested.
 - `src/diagnostics.ts` — keeps a file's problems on screen while you type, for the desktop and web
   builds. No runtime `vscode` import, so it's unit-tested.
-- `src/twig.ts` — which documents are Twig templates, for the desktop and web builds, and what the
-  client leaves to other extensions (formatting anything but PHP, renaming in a template).
+- `src/documents.ts` — which files only servers from 0.24.0 get (Twig templates, Drupal's routing and
+  links YAML), for the desktop and web builds, and what the client leaves to other extensions
+  (formatting anything but PHP, renaming in a template or YAML).
   No runtime `vscode` import, so it's unit-tested.
 - `package.json` — `contributes.configuration` (all `tuskPhpLsp.*` settings) and
   `contributes.commands`.

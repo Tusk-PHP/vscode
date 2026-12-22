@@ -6,7 +6,7 @@ import { Wasm, ProcessOptions } from "@vscode/wasm-wasi/v1";
 import { createStdioOptions, startServer } from "@vscode/wasm-wasi-lsp";
 import { resolveCodeLensWith } from "./codeLens";
 import { keepDiagnosticsWhenCancelled } from "./diagnostics";
-import { leaveTwigRename, twigFilters } from "./twig";
+import { filtersSince024, leaveRename } from "./documents";
 
 // The server sees the workspace here, which is where the workspaceFolder mount puts it.
 const serverRoot = "file:///workspace";
@@ -171,7 +171,7 @@ export async function activate(context: ExtensionContext): Promise<void> {
       { language: "blade", scheme: folder.uri.scheme },
       { language: "yaml", scheme: folder.uri.scheme, pattern: "**/config/**/*.{yaml,yml}" },
       { language: "yaml", scheme: folder.uri.scheme, pattern: "**/*.services.yml" },
-      ...twigFilters(folder.uri.scheme, await pinnedServerVersion(context)),
+      ...filtersSince024(folder.uri.scheme, await pinnedServerVersion(context)),
     ],
     synchronize: { fileEvents: [workspace.createFileSystemWatcher("**/*.php"), workspace.createFileSystemWatcher("**/composer.{json,lock}")] },
     outputChannel: output,
@@ -191,7 +191,7 @@ export async function activate(context: ExtensionContext): Promise<void> {
     },
     middleware: {
       resolveCodeLens: resolveCodeLensWith(() => languageClient.protocol2CodeConverter),
-      prepareRename: leaveTwigRename,
+      prepareRename: leaveRename,
       provideDiagnostics: keepDiagnosticsWhenCancelled(CancellationError),
     },
     // Never restart on its own: a crash loop would pile up memory and logs.

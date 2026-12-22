@@ -17,7 +17,9 @@ This changelog is written for people installing the extension; it does not follo
 
 - **Code lens**: with a language server that has them, clicking "N references" or "N implementations" above a class, method or function lists the locations. `tuskPhpLsp.codeLens.enabled` turns them off.
 - **Twig templates**: with a language server that knows them (0.24.0 or later), `.twig` files are sent to it, so in a Symfony project the variables your PHP passes a template complete, show their type on hover and go to their definition. It works with or without a Twig extension, which you still need for highlighting.
+- **Drupal routes in YAML**: with a language server that knows them (0.24.0 or later), `*.routing.yml` and `*.links.{menu,task,action,contextual}.yml` files are sent to it. In a Drupal project, route names in links files complete and go to their definition, and in routing files, controllers, forms and access checks go to their class or method.
 - Laravel Pint is offered as a formatter for PHP files only, so it no longer competes with your formatter for `composer.json` and YAML files.
+- Renaming in YAML files is left to other extensions, which Tusk PHP used to block in the YAML files it handles.
 
 ## [0.23.0] - 2026-12-21
 
