@@ -3,9 +3,10 @@ import * as fs from "fs";
 import * as https from "https";
 import * as crypto from "crypto";
 import { execFile } from "child_process";
-import { workspace, ConfigurationTarget, ExtensionContext, commands, extensions, tests, window, OutputChannel, env, WorkspaceEdit as VSWorkspaceEdit, Uri, Range as VSRange, Position as VSPosition, CancellationToken, DeclarationCoverage, FileCoverage, FileCoverageDetail, StatementCoverage, TestController, TestCoverageCount, TestRunProfile, TestRunProfileKind, TestRunRequest } from "vscode";
+import { workspace, CancellationError, ConfigurationTarget, ExtensionContext, commands, extensions, tests, window, OutputChannel, env, WorkspaceEdit as VSWorkspaceEdit, Uri, Range as VSRange, Position as VSPosition, CancellationToken, DeclarationCoverage, FileCoverage, FileCoverageDetail, StatementCoverage, TestController, TestCoverageCount, TestRunProfile, TestRunProfileKind, TestRunRequest } from "vscode";
 import { LanguageClient, LanguageClientOptions, ServerOptions, State, TransportKind } from "vscode-languageclient/node";
 import { resolveCodeLensWith } from "./codeLens";
+import { keepDiagnosticsWhenCancelled } from "./diagnostics";
 import { isDrupalProject, missingAssociations } from "./drupal";
 import { formatOnlyPhp, leaveTwigRename, twigFilters } from "./twig";
 
@@ -596,6 +597,7 @@ async function startServer(context: ExtensionContext) {
     middleware: {
       resolveCodeLens: resolveCodeLensWith(() => nextClient.protocol2CodeConverter),
       prepareRename: leaveTwigRename,
+      provideDiagnostics: keepDiagnosticsWhenCancelled(CancellationError),
       // The client's own next ignores the token its type asks for.
       handleRegisterCapability: async (params, next) => { await next(formatOnlyPhp(params), undefined!); },
       executeCommand: async (command, args, next) => {

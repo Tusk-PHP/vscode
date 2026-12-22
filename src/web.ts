@@ -1,10 +1,11 @@
 // Runs the language server's WebAssembly build inside the browser, for vscode.dev
 // and github.dev. The desktop entry point is extension.ts.
-import { commands, ExtensionContext, extensions, Uri, workspace, window } from "vscode";
+import { CancellationError, commands, ExtensionContext, extensions, Uri, workspace, window } from "vscode";
 import { BaseLanguageClient, CloseAction, ErrorAction, InitializeParams, LanguageClientOptions, MessageTransports } from "vscode-languageclient/browser";
 import { Wasm, ProcessOptions } from "@vscode/wasm-wasi/v1";
 import { createStdioOptions, startServer } from "@vscode/wasm-wasi-lsp";
 import { resolveCodeLensWith } from "./codeLens";
+import { keepDiagnosticsWhenCancelled } from "./diagnostics";
 import { leaveTwigRename, twigFilters } from "./twig";
 
 // The server sees the workspace here, which is where the workspaceFolder mount puts it.
@@ -191,6 +192,7 @@ export async function activate(context: ExtensionContext): Promise<void> {
     middleware: {
       resolveCodeLens: resolveCodeLensWith(() => languageClient.protocol2CodeConverter),
       prepareRename: leaveTwigRename,
+      provideDiagnostics: keepDiagnosticsWhenCancelled(CancellationError),
     },
     // Never restart on its own: a crash loop would pile up memory and logs.
     errorHandler: {
