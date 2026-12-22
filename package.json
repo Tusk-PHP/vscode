@@ -142,6 +142,11 @@
           ],
           "default": "suffix",
           "markdownDescription": "How class completion imports a class whose short name is already in use in the file, by another import, a class declared in the file or a class in its namespace. Unset, `.tusk-php.json` decides, then `suffix`."
+        },
+        "tuskPhpLsp.codeLens.enabled": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "Show how many references and implementations classes, methods and functions have, above their declaration. Needs a language server with code lenses. `#editor.codeLens#` turns off the code lenses of every extension. Unset, `.tusk-php.json` decides, then on."
         }
       }
     },

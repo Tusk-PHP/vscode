@@ -15,6 +15,8 @@ This changelog is written for people installing the extension; it does not follo
 
 ## [Unreleased]
 
+- **Code lens**: with a language server that has them, clicking "N references" or "N implementations" above a class, method or function lists the locations. `tuskPhpLsp.codeLens.enabled` turns them off.
+
 ## [0.23.0] - 2026-12-21
 
 Bundles **Tusk PHP language server 0.23.0** —

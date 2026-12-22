@@ -4,6 +4,7 @@ import { commands, ExtensionContext, extensions, Uri, workspace, window } from "
 import { BaseLanguageClient, CloseAction, ErrorAction, InitializeParams, LanguageClientOptions, MessageTransports } from "vscode-languageclient/browser";
 import { Wasm, ProcessOptions } from "@vscode/wasm-wasi/v1";
 import { createStdioOptions, startServer } from "@vscode/wasm-wasi-lsp";
+import { resolveCodeLensWith } from "./codeLens";
 
 // The server sees the workspace here, which is where the workspaceFolder mount puts it.
 const serverRoot = "file:///workspace";
@@ -173,7 +174,9 @@ export async function activate(context: ExtensionContext): Promise<void> {
       phpManualLocale: config.get("phpManual.locale", ""),
       composer: { hover: { enable: config.get("composer.hover.enable", true) } },
       autoImport: { aliasStyle: userSetting<string>(config, "autoImport.aliasStyle") },
+      codeLens: { enabled: userSetting<boolean>(config, "codeLens.enabled") },
     },
+    middleware: { resolveCodeLens: resolveCodeLensWith(() => languageClient.protocol2CodeConverter) },
     // Never restart on its own: a crash loop would pile up memory and logs.
     errorHandler: {
       error: () => ({ action: ErrorAction.Shutdown }),
@@ -189,7 +192,8 @@ export async function activate(context: ExtensionContext): Promise<void> {
     },
   };
 
-  client = new WasiLanguageClient("tuskPhpLsp", "Tusk PHP", clientOptions, serverOptions);
+  const languageClient = new WasiLanguageClient("tuskPhpLsp", "Tusk PHP", clientOptions, serverOptions);
+  client = languageClient;
   context.subscriptions.push(commands.registerCommand("tuskPhpLsp.restart", async () => {
     await client?.stop();
     await client?.start();

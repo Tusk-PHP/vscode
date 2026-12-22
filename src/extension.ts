@@ -5,6 +5,7 @@ import * as crypto from "crypto";
 import { execFile } from "child_process";
 import { workspace, ConfigurationTarget, ExtensionContext, commands, extensions, tests, window, OutputChannel, env, WorkspaceEdit as VSWorkspaceEdit, Uri, Range as VSRange, Position as VSPosition, CancellationToken, DeclarationCoverage, FileCoverage, FileCoverageDetail, StatementCoverage, TestController, TestCoverageCount, TestRunProfile, TestRunProfileKind, TestRunRequest } from "vscode";
 import { LanguageClient, LanguageClientOptions, ServerOptions, State, TransportKind } from "vscode-languageclient/node";
+import { resolveCodeLensWith } from "./codeLens";
 import { isDrupalProject, missingAssociations } from "./drupal";
 
 let client: LanguageClient | undefined;
@@ -587,8 +588,10 @@ async function startServer(context: ExtensionContext) {
         openOnDefinition: config.get("composer.openOnDefinition", false),
       },
       autoImport: { aliasStyle: userSetting<string>(config, "autoImport.aliasStyle") },
+      codeLens: { enabled: userSetting<boolean>(config, "codeLens.enabled") },
     },
     middleware: {
+      resolveCodeLens: resolveCodeLensWith(() => nextClient.protocol2CodeConverter),
       executeCommand: async (command, args, next) => {
         if (command === "tuskPhpLsp.copyNamespace") {
           const uri = (args.length > 0 && typeof args[0] === "string") ? args[0] : window.activeTextEditor?.document.uri.toString();

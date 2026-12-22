@@ -29,6 +29,8 @@ the separate server repo: **[`Tusk-PHP/lsp`](https://github.com/Tusk-PHP/lsp)**.
     `moveToNamespace`.
 - `src/drupal.ts` — Drupal project detection (mirrors the server's) and the `.theme` /
   `.inc` association offer's helpers. No `vscode` import, so it's unit-tested.
+- `src/codeLens.ts` — makes the server's code lenses clickable; shared with the web build,
+  `src/web.ts`. No runtime `vscode` import, so it's unit-tested.
 - `package.json` — `contributes.configuration` (all `tuskPhpLsp.*` settings) and
   `contributes.commands`.
 - `tusk-lsp.json` — pins the server `version` and per-platform `sha256` sums the client
