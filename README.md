@@ -68,6 +68,8 @@ Most projects need none. The ones people change:
 | `tuskPhpLsp.excludePaths` | `vendor`, `node_modules`, … | Folders left out of the index |
 | `tuskPhpLsp.executablePath` | | Use your own `tusk-php` binary |
 
+Changes apply as you make them. When one needs the server restarted or the window reloaded, Tusk PHP offers to do it.
+
 Every option is in the Settings UI under **Tusk PHP**, and the [configuration guide](https://github.com/Tusk-PHP/lsp/blob/main/docs/configuration.md) covers the project-level `.tusk-php.json`.
 
 ## Learn more

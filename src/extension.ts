@@ -9,9 +9,11 @@ import { resolveCodeLensWith } from "./codeLens";
 import { keepDiagnosticsWhenCancelled } from "./diagnostics";
 import { filtersSince024, formatOnlyPhp, leaveRename } from "./documents";
 import { isDrupalProject, missingAssociations } from "./drupal";
+import { desktopSettings, LiveSettings, offerRestart } from "./settings";
 
 let client: LanguageClient | undefined;
 let clientStart: Promise<void> | undefined;
+let liveSettings: LiveSettings | undefined;
 let lifecycle: Promise<void> = Promise.resolve();
 let outputChannel: OutputChannel;
 
@@ -27,8 +29,13 @@ let coverageFollowsReports = true;
 export function activate(context: ExtensionContext) {
   outputChannel = window.createOutputChannel("Tusk PHP LSP");
   context.subscriptions.push(outputChannel);
-  const config = workspace.getConfiguration("tuskPhpLsp");
-  if (!config.get<boolean>("enable", true)) return;
+  const isEnabled = () => workspace.getConfiguration("tuskPhpLsp").get<boolean>("enable", true);
+  const enabled = isEnabled();
+  // Read only here, before anything is registered, so a change needs the window to reload.
+  context.subscriptions.push(workspace.onDidChangeConfiguration((e) => {
+    if (e.affectsConfiguration("tuskPhpLsp.enable") && isEnabled() !== enabled) void offerReload(!enabled);
+  }));
+  if (!enabled) return;
   void maybeShowReleaseNotes(context);
   void maybeOfferDrupalAssociations(context);
   void runTransition(async () => {
@@ -538,8 +545,24 @@ function formatError(err: unknown): string {
   return err instanceof Error ? err.message : String(err);
 }
 
+async function offerReload(enable: boolean): Promise<void> {
+  const reload = "Reload Window";
+  if (await window.showInformationMessage(`Reload the window to turn Tusk PHP ${enable ? "on" : "off"}.`, reload) === reload) {
+    await commands.executeCommand("workbench.action.reloadWindow");
+  }
+}
+
 async function startServer(context: ExtensionContext) {
   if (client) return;
+  // Made before looking for the binary, so setting its path after none was found offers a restart.
+  liveSettings?.dispose();
+  const settings = liveSettings = new LiveSettings({
+    onDidChangeConfiguration: workspace.onDidChangeConfiguration,
+    read: () => desktopSettings(workspace.getConfiguration("tuskPhpLsp")),
+    executablePath: () => workspace.getConfiguration("tuskPhpLsp").get("executablePath", ""),
+    offerRestart: () => void offerRestart(window, commands),
+    log: (message) => outputChannel.appendLine(message),
+  });
   const serverPath = await findServerBinary(context);
   if (!serverPath) {
     window.showErrorMessage(
@@ -547,7 +570,6 @@ async function startServer(context: ExtensionContext) {
     );
     return;
   }
-  const config = workspace.getConfiguration("tuskPhpLsp");
   const serverOptions: ServerOptions = { command: serverPath, args: ["--transport", "stdio"], transport: TransportKind.stdio };
   const clientOptions: LanguageClientOptions = {
     documentSelector: [
@@ -568,32 +590,7 @@ async function startServer(context: ExtensionContext) {
     ],
     synchronize: { fileEvents: [workspace.createFileSystemWatcher("**/*.php"), workspace.createFileSystemWatcher("**/composer.json")] },
     outputChannel,
-    initializationOptions: {
-      phpVersion: config.get("phpVersion", "8.5"),
-      framework: config.get("framework", "auto"),
-      diagnosticsEnabled: config.get("diagnostics.enable", true),
-      phpstanEnabled: config.get("diagnostics.phpstan.enable", true),
-      phpstanPath: config.get("diagnostics.phpstan.path", ""),
-      phpstanLevel: config.get("diagnostics.phpstan.level", ""),
-      phpstanConfig: config.get("diagnostics.phpstan.configPath", ""),
-      coverageReportPath: config.get("coverage.reportPath", ""),
-      coverageNotifications: true,
-      pintEnabled: config.get("diagnostics.pint.enable", true),
-      pintPath: config.get("diagnostics.pint.path", ""),
-      pintConfig: config.get("diagnostics.pint.configPath", ""),
-      maxIndexFiles: userSetting<number>(config, "maxIndexFiles"),
-      excludePaths: config.get("excludePaths", ["vendor", "node_modules", ".git"]),
-      phpManualLocale: config.get("phpManual.locale", ""),
-      phpManualOpenOnDefinition: config.get("phpManual.openOnDefinition", false),
-      composer: {
-        hover: {
-          enable: config.get("composer.hover.enable", true),
-        },
-        openOnDefinition: config.get("composer.openOnDefinition", false),
-      },
-      autoImport: { aliasStyle: userSetting<string>(config, "autoImport.aliasStyle") },
-      codeLens: { enabled: userSetting<boolean>(config, "codeLens.enabled") },
-    },
+    initializationOptions: settings.initializationOptions,
     middleware: {
       resolveCodeLens: resolveCodeLensWith(() => nextClient.protocol2CodeConverter),
       prepareRename: leaveRename,
@@ -655,6 +652,7 @@ async function startServer(context: ExtensionContext) {
   nextClient.onNotification("tusk/coverageChanged", () => {
     void refreshCoverage(context, false);
   });
+  settings.follow(nextClient);
   client = nextClient;
   clientStart = Promise.resolve(nextClient.start())
     .then(() => {
@@ -684,6 +682,8 @@ async function restartServer(context: ExtensionContext) {
 }
 
 async function stopServer() {
+  liveSettings?.dispose();
+  liveSettings = undefined;
   const current = client;
   const startPromise = clientStart;
   if (!current) return;
@@ -710,13 +710,4 @@ async function stopServer() {
 
 export function deactivate(): Thenable<void> | undefined {
   return stopServer();
-}
-
-// The value the user set for a setting, or undefined when they set none. Settings
-// read this way are left out of initializationOptions unless set, so the server's
-// own default applies: for maxIndexFiles that is no limit on desktop and 10,000
-// in the browser, where memory is tight.
-function userSetting<T>(config: { inspect<V>(key: string): { globalValue?: V; workspaceValue?: V; workspaceFolderValue?: V } | undefined }, key: string): T | undefined {
-  const value = config.inspect<T>(key);
-  return value?.workspaceFolderValue ?? value?.workspaceValue ?? value?.globalValue;
 }

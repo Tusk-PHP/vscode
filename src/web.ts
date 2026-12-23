@@ -7,6 +7,7 @@ import { createStdioOptions, startServer } from "@vscode/wasm-wasi-lsp";
 import { resolveCodeLensWith } from "./codeLens";
 import { keepDiagnosticsWhenCancelled } from "./diagnostics";
 import { filtersSince024, leaveRename } from "./documents";
+import { LiveSettings, offerRestart, webSettings } from "./settings";
 
 // The server sees the workspace here, which is where the workspaceFolder mount puts it.
 const serverRoot = "file:///workspace";
@@ -164,7 +165,13 @@ export async function activate(context: ExtensionContext): Promise<void> {
   };
 
   const root = folder.uri.toString(true).replace(/\/$/, "");
-  const config = workspace.getConfiguration("tuskPhpLsp");
+  const settings = new LiveSettings({
+    onDidChangeConfiguration: workspace.onDidChangeConfiguration,
+    read: () => webSettings(workspace.getConfiguration("tuskPhpLsp")),
+    offerRestart: () => void offerRestart(window, commands),
+    log,
+  });
+  context.subscriptions.push(settings);
   const clientOptions: LanguageClientOptions = {
     documentSelector: [
       { language: "php", scheme: folder.uri.scheme },
@@ -175,20 +182,7 @@ export async function activate(context: ExtensionContext): Promise<void> {
     ],
     synchronize: { fileEvents: [workspace.createFileSystemWatcher("**/*.php"), workspace.createFileSystemWatcher("**/composer.{json,lock}")] },
     outputChannel: output,
-    // The same settings as on desktop, except for PHPStan and Pint: a browser can't run them.
-    initializationOptions: {
-      phpVersion: config.get("phpVersion", "8.5"),
-      framework: config.get("framework", "auto"),
-      diagnosticsEnabled: config.get("diagnostics.enable", true),
-      phpstanEnabled: false,
-      pintEnabled: false,
-      maxIndexFiles: userSetting<number>(config, "maxIndexFiles"),
-      excludePaths: config.get("excludePaths", ["vendor", "node_modules", ".git"]),
-      phpManualLocale: config.get("phpManual.locale", ""),
-      composer: { hover: { enable: config.get("composer.hover.enable", true) } },
-      autoImport: { aliasStyle: userSetting<string>(config, "autoImport.aliasStyle") },
-      codeLens: { enabled: userSetting<boolean>(config, "codeLens.enabled") },
-    },
+    initializationOptions: settings.initializationOptions,
     middleware: {
       resolveCodeLens: resolveCodeLensWith(() => languageClient.protocol2CodeConverter),
       prepareRename: leaveRename,
@@ -211,6 +205,7 @@ export async function activate(context: ExtensionContext): Promise<void> {
 
   const languageClient = new WasiLanguageClient("tuskPhpLsp", "Tusk PHP", clientOptions, serverOptions);
   client = languageClient;
+  settings.follow(languageClient);
   context.subscriptions.push(commands.registerCommand("tuskPhpLsp.restart", async () => {
     await client?.stop();
     await client?.start();
@@ -227,13 +222,4 @@ export async function activate(context: ExtensionContext): Promise<void> {
 
 export function deactivate(): Promise<void> | undefined {
   return client?.stop();
-}
-
-// The value the user set for a setting, or undefined when they set none. Settings
-// read this way are left out of initializationOptions unless set, so the server's
-// own default applies: for maxIndexFiles that is no limit on desktop and 10,000
-// in the browser, where memory is tight.
-function userSetting<T>(config: { inspect<V>(key: string): { globalValue?: V; workspaceValue?: V; workspaceFolderValue?: V } | undefined }, key: string): T | undefined {
-  const value = config.inspect<T>(key);
-  return value?.workspaceFolderValue ?? value?.workspaceValue ?? value?.globalValue;
 }

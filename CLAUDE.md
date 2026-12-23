@@ -37,6 +37,9 @@ the separate server repo: **[`Tusk-PHP/lsp`](https://github.com/Tusk-PHP/lsp)**.
   links YAML), for the desktop and web builds, and what the client leaves to other extensions
   (formatting anything but PHP, renaming in a template or YAML).
   No runtime `vscode` import, so it's unit-tested.
+- `src/settings.ts` — turns the `tuskPhpLsp.*` settings into the server's options, sends them again
+  when they change, and offers a restart for those the server can't apply live. For the desktop and
+  web builds. No runtime `vscode` import, so it's unit-tested.
 - `package.json` — `contributes.configuration` (all `tuskPhpLsp.*` settings) and
   `contributes.commands`.
 - `tusk-lsp.json` — pins the server `version` and per-platform `sha256` sums the client
@@ -76,7 +79,7 @@ bun run bundle      # esbuild → out/extension.js (needed to run the extension)
   `outputChannel`** rather than throwing for non-fatal issues.
 - **Adding a setting** is a two-place change: declare it under
   `contributes.configuration` in `package.json`, then forward it to the server in
-  `startServer`'s `initializationOptions`. A setting the server reads is useless if only
+  `src/settings.ts` (and add it to `READ_AT_START` if the server can't apply it live). A setting the server reads is useless if only
   one half is done.
 - **Adding a command**: register it in `package.json` `contributes.commands` and in
   `activate` via `commands.registerCommand`. Commands that delegate to the server go

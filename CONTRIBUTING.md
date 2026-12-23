@@ -126,10 +126,10 @@ Notes:
 - The client talks to the server over **stdio** (`--transport stdio`). If the server
   fails to start, the Output channel and the host's Developer Tools console
   (`Help → Toggle Developer Tools`) carry the error.
-- Server-side settings are passed via `initializationOptions` in
-  `startServer`. When you add a new client setting, declare it under
-  `contributes.configuration` in `package.json` *and* forward it in
-  `initializationOptions` for the server to receive it.
+- Server-side settings are passed via `initializationOptions`, and sent again with
+  `workspace/didChangeConfiguration` when they change. When you add a new client setting,
+  declare it under `contributes.configuration` in `package.json` *and* forward it in
+  `src/settings.ts` for the server to receive it.
 
 ## Packaging a .vsix
 
