@@ -7,6 +7,11 @@ the language server (LSP). The client is a thin TypeScript extension that locate
 the [`Tusk-PHP/lsp`](https://github.com/Tusk-PHP/lsp) repo — when you're debugging a
 diagnostic, completion, or hover, that's usually where the change belongs.
 
+## Issues
+
+Bugs and feature requests, for the extension too, are tracked in
+[Tusk-PHP/lsp](https://github.com/Tusk-PHP/lsp/issues). Pull requests go here.
+
 ## Prerequisites
 
 - [Bun](https://bun.sh) (used for install, type-checking, bundling, and packaging)

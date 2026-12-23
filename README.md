@@ -76,7 +76,7 @@ Every option is in the Settings UI under **Tusk PHP**, and the [configuration gu
 
 - [Documentation](https://github.com/Tusk-PHP/lsp/blob/main/docs/README.md) and [benchmarks](https://github.com/Tusk-PHP/lsp#benchmarks) against Intelephense, Phpactor and others
 - [Language server repository](https://github.com/Tusk-PHP/lsp) and its [changelog](https://github.com/Tusk-PHP/lsp/blob/main/CHANGELOG.md)
-- [Report an issue with the extension](https://github.com/Tusk-PHP/vscode/issues), or [with the server](https://github.com/Tusk-PHP/lsp/issues)
+- [Report an issue](https://github.com/Tusk-PHP/lsp/issues) with the extension or the server
 - [Contributing](https://github.com/Tusk-PHP/vscode/blob/main/CONTRIBUTING.md)
 
 MIT licence.
