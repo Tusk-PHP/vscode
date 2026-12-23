@@ -15,11 +15,23 @@ This changelog is written for people installing the extension; it does not follo
 
 ## [Unreleased]
 
-- **Code lens**: with a language server that has them, clicking "N references" or "N implementations" above a class, method or function lists the locations. `tuskPhpLsp.codeLens.enabled` turns them off.
-- **Twig templates**: with a language server that knows them (0.24.0 or later), `.twig` files are sent to it, so in a Symfony project the variables your PHP passes a template complete, show their type on hover and go to their definition. It works with or without a Twig extension, which you still need for highlighting.
-- **Drupal routes in YAML**: with a language server that knows them (0.24.0 or later), `*.routing.yml` and `*.links.{menu,task,action,contextual}.yml` files are sent to it. In a Drupal project, route names in links files complete and go to their definition, and in routing files, controllers, forms and access checks go to their class or method.
+## [0.24.0] - 2026-12-23
+
+Bundles **Tusk PHP language server 0.24.0** —
+[what's new in the server](https://github.com/Tusk-PHP/lsp/releases/tag/0.24.0).
+It fixes two security problems in opening projects you don't trust, so update
+soon ([advisories](https://github.com/Tusk-PHP/lsp/security/advisories)).
+
+- **Code lens**: reference and implementation counts appear above classes, methods and functions. Click one to list the locations. `tuskPhpLsp.codeLens.enabled` turns them off.
+- **Several folders in one window**: every folder of a multi-root workspace is indexed, with its own Composer autoloading, PHP version and framework.
+- **Files**: renaming or moving a PHP file or folder updates its namespace, class and references, and a new PHP file starts with its class.
+- **Twig templates**: in a Symfony project, the variables your PHP passes a template complete in `.twig` files, show their type on hover and go to their definition. It works with or without a Twig extension, which you still need for highlighting.
+- **Drupal routes in YAML**: in `*.routing.yml` and `*.links.{menu,task,action,contextual}.yml` files, route names complete and go to their definition, and controllers and forms go to their class.
+- **Livewire**: `wire:` attributes, `$wire`, component tags, events and Volt components complete and navigate, and renaming a component's property or method changes its view too.
+- **Drupal**: plugin ids, route names and entity types complete and go to their definition, and `getStorage('node')->load()` is typed.
 - Laravel Pint is offered as a formatter for PHP files only, so it no longer competes with your formatter for `composer.json` and YAML files.
 - Renaming in YAML files is left to other extensions, which Tusk PHP used to block in the YAML files it handles.
+- `phpBinary`, `phpstanPath` and `pintPath` are ignored in a project's `.tusk-php.json`: set them in `tuskPhpLsp.diagnostics.phpstan.path` and `tuskPhpLsp.diagnostics.pint.path` instead.
 
 ## [0.23.0] - 2026-12-21
 
