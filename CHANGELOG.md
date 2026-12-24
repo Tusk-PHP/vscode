@@ -15,6 +15,20 @@ This changelog is written for people installing the extension; it does not follo
 
 ## [Unreleased]
 
+## [0.25.0] - 2026-12-24
+
+Bundles **Tusk PHP language server 0.25.0** —
+[what's new in the server](https://github.com/Tusk-PHP/lsp/releases/tag/0.25.0).
+
+- **Settings apply as you change them**: changes to `tuskPhpLsp` settings take effect at once, and Tusk PHP offers a restart or window reload for the few that need one.
+- **WordPress hooks**: hook names complete in `add_action()`, `apply_filters()` and the like, go to the call that fires them and show its documentation on hover. Callback parameters are typed from what the hook passes.
+- **Pest**: `$this` in a test is your project's test case and traits, and properties set in `beforeEach()` are no longer reported as unknown.
+- **More of the errors PHP stops on** show as you type, with PHP's own message and following your project's PHP version.
+- **Safer renames**: renaming a class no longer edits unrelated code with the same name, a renamed parameter follows its interfaces and overrides, and renaming to a name that's already taken is refused.
+- **Faster**: Laravel projects index sooner the first time, and the first completion or hover after opening a big project comes sooner.
+- Packages are found when `composer.json` sets a custom `vendor-dir`.
+- Variables assigned at the top level of a file are no longer reported as unused.
+
 ## [0.24.0] - 2026-12-23
 
 Bundles **Tusk PHP language server 0.24.0** —
