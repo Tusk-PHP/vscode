@@ -15,6 +15,18 @@ This changelog is written for people installing the extension; it does not follo
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-28
+
+Bundles **Tusk PHP language server 1.0.0**, the first stable release —
+[what's new in the server](https://github.com/Tusk-PHP/lsp/releases/tag/1.0.0).
+
+- **Stable from here on**: your settings, the names of the checks and `.tusk-php.json` keep working through every 1.x release.
+- **WordPress templates, scripts and styles**: names complete in `get_template_part()`, `wp_enqueue_script()` and the like, and go to the file or to where they're registered.
+- **Safer renames**: renaming a member declared by `@method` or `@property` changes its tag, renaming an Eloquent relation changes its method, its property and their uses, and a rename that would hit a file you're still editing is refused.
+- **Fast during big searches**: completion and hover stay quick while find references or rename runs, with far less memory.
+- **Better types**: `array_map()` callbacks, `@var` above a `foreach`, type aliases built from other aliases and closure parameters with several types.
+- Organize Imports no longer removes an import that only a type alias uses.
+
 ## [0.25.0] - 2026-12-24
 
 Bundles **Tusk PHP language server 0.25.0** —
